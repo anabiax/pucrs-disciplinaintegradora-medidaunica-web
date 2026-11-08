@@ -46,7 +46,7 @@ npm run dev                 # 4. abre em http://localhost:5173
 
 | Variável | Padrão | Descrição |
 |---|---|---|
-| `VITE_API_URL` | `http://localhost:5080` | URL base do back-end (sem `/api/v1`, que é acrescentado pelo cliente Axios) |
+| `VITE_API_URL` | `http://localhost:7080` | URL base do back-end (sem `/api/v1`, que é acrescentado pelo cliente Axios) |
 
 O `.env` real está no `.gitignore`; apenas o `.env.example` é versionado. Nenhum segredo é versionado.
 
@@ -100,7 +100,7 @@ Componentes visuais não chamam a API: as chamadas ficam em `api/` e são feitas
 
 ## 7. Decisões técnicas
 
-**Armazenamento do token.** `token` e `expiraEm` ficam no `localStorage` (chave `medidaunica.sessao`). *Risco:* qualquer script injetado (XSS) consegue ler o token. *Por que é aceitável nesta fase:* o app não renderiza HTML de terceiros (o React escapa o conteúdo), não há dependências de UI externas, o token tem validade curta (`expiraEm`) e a alternativa mais segura (cookie `HttpOnly`) exigiria mudanças no back-end, fora do escopo. Na inicialização, a sessão é descartada se `expiraEm` já passou, e um timer a encerra automaticamente no vencimento.
+**Armazenamento do token.** `token` e `expiraEm` ficam no `localStorage` (chave `medidaunica.sessao`). 
 
 **Tratamento de 401.** O interceptor de resposta do Axios, ao receber 401 em rota autenticada, limpa a sessão e o `ProtectedRoute` leva ao `/login` com "Sua sessão expirou. Faça login novamente.". As chamadas de login e cadastro são marcadas como públicas (`publica: true`) e ficam fora dessa regra: o 401 do login mostra "E-mail ou senha incorretos.". Logout chama `POST /auth/logout` e, independentemente do resultado, limpa a sessão e vai para `/login`.
 
