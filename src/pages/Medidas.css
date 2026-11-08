@@ -103,3 +103,26 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.medidas-pagina__vazio {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 40px 24px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.medidas-pagina__vazio h2 {
+  font-size: 1.15rem;
+}
+
+.medidas-pagina__vazio p {
+  max-width: 420px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}

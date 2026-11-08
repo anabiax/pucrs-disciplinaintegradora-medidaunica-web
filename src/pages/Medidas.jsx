@@ -29,6 +29,7 @@ export default function Medidas() {
   const [dados, setDados] = useState(null) // { medidas, codigo }
   const [erroCarga, setErroCarga] = useState('')
   const [aviso, setAviso] = useState('')
+  const [formularioAberto, setFormularioAberto] = useState(false)
   const [modalAberto, setModalAberto] = useState(false)
   const [excluindo, setExcluindo] = useState(false)
   const [erroExclusao, setErroExclusao] = useState('')
@@ -75,6 +76,7 @@ export default function Medidas() {
   }
 
   async function aoConflito(mensagem) {
+    setFormularioAberto(false)
     await carregar()
     setAviso(mensagem || 'Você já possui medidas cadastradas.')
   }
@@ -97,6 +99,7 @@ export default function Medidas() {
     setExcluindo(false)
     setModalAberto(false)
     setDados(null)
+    setFormularioAberto(false)
     setEstado('vazio')
     setAviso('Suas medidas foram excluídas.')
   }
@@ -143,7 +146,15 @@ export default function Medidas() {
           </div>
         )}
 
-        {estado === 'vazio' && (
+        {estado === 'vazio' && !formularioAberto && (
+          <section className="medidas-pagina__vazio" aria-labelledby="vazio-titulo">
+            <h2 id="vazio-titulo">Você ainda não cadastrou suas medidas</h2>
+            <p>Cadastre uma vez e receba um código para usar em qualquer loja parceira.</p>
+            <Button onClick={() => setFormularioAberto(true)}>Cadastrar minhas medidas</Button>
+          </section>
+        )}
+
+        {estado === 'vazio' && formularioAberto && (
           <div className="medidas-pagina__grade">
             <MedidasForm aoSalvar={aoSalvar} aoConflito={aoConflito} />
             <ComoMedir />
