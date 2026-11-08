@@ -4,6 +4,8 @@ Aplicativo web do **consumidor** do MedidaÚnica: o usuário cadastra uma única
 
 Este repositório é a entrega da **Fase 1** do trabalho da disciplina integradora do curso de Análise e Desenvolvimento de Sistemas (PUCRS Online): cadastro, login, registro das medidas e consulta do código. O back-end (ASP.NET Core) já existe; este projeto apenas o consome.
 
+> **Importante:** este front-end **depende do back-end**. Ele só é utilizável com a API do MedidaÚnica rodando em `localhost` (padrão `http://localhost:7080`). Sem a API no ar, as telas de login, cadastro e medidas mostram "Não foi possível falar com o servidor". Suba o back-end **antes** de rodar o front (repositório: https://github.com/anabiax/pucrs-disciplinaintegradora-medidaunica-api).
+
 ## 1. Tecnologias e justificativa da stack
 
 | Tecnologia | Uso |
@@ -24,12 +26,12 @@ Este repositório é a entrega da **Fase 1** do trabalho da disciplina integrado
 
 ## 2. Pré-requisitos e como executar
 
-Pré-requisitos: **Node.js LTS** e **npm**. O back-end precisa estar rodando (padrão `http://localhost:5080`).
+Pré-requisitos: **Node.js LTS** e **npm**. **O back-end precisa estar rodando em `localhost` (padrão `http://localhost:7080`) antes de abrir o front.**
 
 ```bash
 npm install                 # 1. instalar dependências
 cp .env.example .env        # 2. criar o .env (no Windows: copy .env.example .env)
-# 3. subir o back-end (ASP.NET Core) em http://localhost:5080
+# 3. subir o back-end (ASP.NET Core) em http://localhost:7080 e deixá-lo rodando
 npm run dev                 # 4. abre em http://localhost:5173
 ```
 
@@ -56,7 +58,7 @@ O `.env` real está no `.gitignore`; apenas o `.env.example` é versionado. Nenh
 |---|---|---|---|
 | `/login` | pública | E-mail e senha; se já logado, redireciona para `/medidas` | RF02, RF05 |
 | `/cadastro` | pública | Nome, e-mail, senha e confirmação; ao concluir, vai para `/login` com aviso | RF01, RF05 |
-| `/medidas` | **protegida** | Formulário de medidas, medidas salvas, código com "Copiar código" e exclusão com modal. O botão "Sair" fica no cabeçalho | RF03, RF04, RF05, RF06, RF07, RF08, RF09 |
+| `/medidas` | **protegida** | Botão "Cadastrar minhas medidas" e formulário, medidas salvas, código com "Copiar código" e exclusão com modal. O botão "Sair" fica no cabeçalho | RF03, RF04, RF05, RF06, RF07, RF08, RF09 |
 | `/` | — | Redireciona para `/medidas` (logado) ou `/login` | — |
 | `*` | pública | Página "não encontrada" com link de volta | — |
 
@@ -69,7 +71,7 @@ Todas as rotas ficam sob `/api/v1`.
 | `POST /auth/cadastro` | não | Tela de cadastro |
 | `POST /auth/login` | não | Tela de login (guarda `token` e `expiraEm`) |
 | `POST /auth/logout` | sim | Botão "Sair" |
-| `GET /me/medidas` | sim | Ao abrir `/medidas` (404 = formulário vazio) |
+| `GET /me/medidas` | sim | Ao abrir `/medidas` (404 = botão "Cadastrar minhas medidas" e formulário) |
 | `POST /me/medidas` | sim | Salvar o formulário (201 traz `medidas` e `codigo`) |
 | `DELETE /me/medidas` | sim | Confirmação do modal de exclusão |
 | `GET /me/codigo` | sim | Exibir o código quando já existem medidas salvas |
@@ -104,7 +106,7 @@ Componentes visuais não chamam a API: as chamadas ficam em `api/` e são feitas
 
 **Tratamento de 401.** O interceptor de resposta do Axios, ao receber 401 em rota autenticada, limpa a sessão e o `ProtectedRoute` leva ao `/login` com "Sua sessão expirou. Faça login novamente.". As chamadas de login e cadastro são marcadas como públicas (`publica: true`) e ficam fora dessa regra: o 401 do login mostra "E-mail ou senha incorretos.". Logout chama `POST /auth/logout` e, independentemente do resultado, limpa a sessão e vai para `/login`.
 
-**404 de `GET /me/medidas` é estado vazio.** 404 significa que o usuário ainda não cadastrou medidas; a tela mostra o formulário, sem erro. Já um 404 em `GET /me/codigo` com medidas existentes é tratado como falha de carregamento.
+**404 de `GET /me/medidas` é estado vazio.** 404 significa que o usuário ainda não cadastrou medidas; a tela mostra o aviso "Você ainda não cadastrou suas medidas" com o botão "Cadastrar minhas medidas", que abre o formulário, sem tratar o 404 como erro. Já um 404 em `GET /me/codigo` com medidas existentes é tratado como falha de carregamento.
 
 **Vírgula decimal.** Os campos aceitam `74,5` ou `74.5`; o texto é validado e convertido para número antes do envio. Separador de milhar (`1.234,5`) não é aceito. Valores são exibidos no padrão pt-BR com 1 casa (`92,0`).
 
