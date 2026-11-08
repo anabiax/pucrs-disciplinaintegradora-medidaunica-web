@@ -1,0 +1,18 @@
+# dependências e build
+node_modules
+dist
+
+# variáveis de ambiente reais (use .env.example como modelo)
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+# editores e sistema
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
