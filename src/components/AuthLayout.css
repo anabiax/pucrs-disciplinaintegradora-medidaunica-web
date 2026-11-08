@@ -1,0 +1,125 @@
+.auth {
+  display: grid;
+  grid-template-columns: minmax(320px, 5fr) 6fr;
+  min-height: 100vh;
+}
+
+.auth__painel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px 48px;
+  background: var(--gradient-brand);
+  color: var(--white);
+}
+
+.auth__apresentacao {
+  max-width: 420px;
+  margin-bottom: 12vh;
+}
+
+.auth__titulo {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.auth__destaque {
+  color: #ffc875;
+}
+
+.auth__texto {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.auth__beneficios {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.auth__beneficios li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth__principal {
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+  background: var(--white);
+}
+
+.auth__caixa {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth__cabecalho {
+  margin-bottom: 24px;
+}
+
+.auth__cabecalho h1 {
+  font-size: 1.6rem;
+}
+
+.auth__cabecalho p {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.auth__formulario {
+  display: grid;
+  gap: 16px;
+}
+
+.auth__aviso {
+  margin-bottom: 16px;
+}
+
+.auth__rodape {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 800px) {
+  .auth {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+  }
+
+  .auth__painel {
+    gap: 14px;
+    padding: 20px 20px 22px;
+  }
+
+  .auth__apresentacao {
+    margin-bottom: 0;
+  }
+
+  .auth__titulo {
+    font-size: 1.2rem;
+  }
+
+  .auth__texto,
+  .auth__beneficios {
+    display: none;
+  }
+
+  .auth__principal {
+    align-items: start;
+    padding: 28px 20px 40px;
+  }
+}

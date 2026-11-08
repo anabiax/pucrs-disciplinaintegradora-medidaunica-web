@@ -5,7 +5,7 @@ import { lerEmailDoToken } from './jwt'
 import { definirTratadorNaoAutorizado } from '../api/client'
 import { login as loginApi, logout as logoutApi } from '../api/auth'
 
-export const MENSAGEM_SESSAO_EXPIRADA = 'Sua sessão expirou. Faça login novamente.'
+const MENSAGEM_SESSAO_EXPIRADA = 'Sua sessão expirou. Faça login novamente.'
 
 // setTimeout aceita no máximo ~24,8 dias; acima disso o timer dispararia na hora.
 const LIMITE_TIMER_MS = 2 ** 31 - 1

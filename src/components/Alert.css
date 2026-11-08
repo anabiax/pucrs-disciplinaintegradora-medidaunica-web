@@ -1,0 +1,25 @@
+.alerta {
+  padding: 12px 14px;
+  border: 1px solid;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.alerta--erro {
+  background: #fdf1f3;
+  border-color: #f2c4cc;
+  color: #8f2338;
+}
+
+.alerta--sucesso {
+  background: #e9f7f1;
+  border-color: #b5e3d0;
+  color: #146b49;
+}
+
+.alerta--info {
+  background: var(--lavender-50);
+  border-color: var(--lavender-100);
+  color: var(--ink);
+}

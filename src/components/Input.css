@@ -1,0 +1,67 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.campo__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.campo__controle {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 14px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.campo__controle:focus-within {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px var(--lavender-100);
+}
+
+.campo__controle--erro,
+.campo__controle--erro:focus-within {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(214, 69, 93, 0.15);
+}
+
+.campo__input {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--touch) - 2px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 1rem; /* 16px evita zoom automático no iOS */
+}
+
+.campo__input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.campo__sufixo {
+  margin-left: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.campo__ajuda {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.campo__erro {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--error-text);
+}
