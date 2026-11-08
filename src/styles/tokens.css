@@ -1,0 +1,31 @@
+:root {
+  /* cores da marca */
+  --ink: #19266b;
+  --indigo: #342d91;
+  --lavender-50: #eeeefc;
+  --lavender-100: #d9d9ff;
+  --amber: #e8a33d;
+  --success: #1f9d6b;
+  --error: #d6455d;
+  --error-text: #b8324a; /* versão do erro com contraste AA sobre branco */
+
+  /* texto, bordas e fundos */
+  --text: #1c2140;
+  --text-secondary: #6b7090;
+  --border: #dfe1f2;
+  --bg-app: #f7f7fd;
+  --white: #ffffff;
+
+  /* tipografia */
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  /* formas e espaçamento */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 1px 2px rgba(25, 38, 107, 0.04), 0 8px 24px rgba(25, 38, 107, 0.06);
+  --shadow-modal: 0 24px 60px rgba(25, 38, 107, 0.35);
+  --touch: 44px; /* área de toque mínima */
+  --gradient-brand: linear-gradient(135deg, #19266b 0%, #342d91 100%);
+}
