@@ -37,14 +37,13 @@ export default function Medidas() {
   const carregar = useCallback(async () => {
     setEstado('carregando')
     setErroCarga('')
+
+    let medidas
     try {
-      const medidas = await obterMedidas()
-      const { codigo } = await obterCodigo()
-      setDados({ medidas, codigo })
-      setEstado('salvo')
+      medidas = await obterMedidas()
     } catch (erro) {
       const { mensagem, status } = tratarErroApi(erro)
-      if (status === 404 && !erro.config?.url?.includes('codigo')) {
+      if (status === 404) {
         // 404 em /me/medidas = usuário ainda sem medidas: não é erro, mostra o formulário
         setDados(null)
         setEstado('vazio')
@@ -52,6 +51,16 @@ export default function Medidas() {
         setErroCarga(mensagem)
         setEstado('erro')
       }
+      return
+    }
+
+    try {
+      const { codigo } = await obterCodigo()
+      setDados({ medidas, codigo })
+      setEstado('salvo')
+    } catch (erro) {
+      setErroCarga(tratarErroApi(erro).mensagem)
+      setEstado('erro')
     }
   }, [])
 
