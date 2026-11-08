@@ -1,0 +1,60 @@
+.codigo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-brand);
+  color: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.codigo__rotulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.codigo__valor {
+  margin: 6px 0;
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 7vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.codigo__nota {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.codigo__acao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.codigo__copiado {
+  min-height: 1.2em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #ffc875;
+}
+
+@media (max-width: 560px) {
+  .codigo {
+    padding: 20px;
+  }
+
+  .codigo__acao,
+  .codigo__acao .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,25 @@
+.medida-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 74px;
+  padding: 10px 8px;
+  border-radius: var(--radius);
+  background: var(--lavender-50);
+  text-align: center;
+}
+
+.medida-card__valor {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.medida-card__rotulo {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}

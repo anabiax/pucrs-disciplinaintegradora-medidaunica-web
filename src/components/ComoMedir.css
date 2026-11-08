@@ -1,0 +1,41 @@
+.como-medir {
+  padding: 24px;
+  border: 1px solid var(--lavender-100);
+  border-radius: var(--radius-lg);
+  background: var(--lavender-50);
+}
+
+.como-medir__titulo {
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+.como-medir__lista {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+  font-size: 0.875rem;
+}
+
+.como-medir__lista li {
+  display: flex;
+  gap: 12px;
+  counter-increment: passo;
+}
+
+.como-medir__lista li::before {
+  content: counter(passo);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--lavender-100);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
