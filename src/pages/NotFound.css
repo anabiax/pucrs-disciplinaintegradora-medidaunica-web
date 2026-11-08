@@ -1,0 +1,25 @@
+.nao-encontrada {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg-app);
+}
+
+.nao-encontrada h1 {
+  margin-top: 16px;
+  font-size: 1.6rem;
+}
+
+.nao-encontrada p {
+  color: var(--text-secondary);
+}
+
+.nao-encontrada__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}
