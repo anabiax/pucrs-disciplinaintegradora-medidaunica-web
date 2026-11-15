@@ -127,6 +127,6 @@ Componentes visuais não chamam a API: as chamadas ficam em `api/` e são feitas
 ## 8. Estratégia de branches
 
 - `main`: base do projeto (apenas o commit inicial com `.gitignore`).
-- `feature/fase-1`: todo o desenvolvimento da Fase 1, com commits pequenos por etapa (projeto Vite → estilos → API e sessão → componentes → login/cadastro → rotas protegidas → tela de medidas → README). O merge na `main` fica a cargo do autor após a revisão.
+- `feature/fase-1`: todo o desenvolvimento da Fase 1, com commits pequenos por etapa (projeto Vite → estilos → API e sessão → componentes → login/cadastro → rotas protegidas → tela de medidas → README).
 
 Fora do escopo desta fase: editar medidas, excluir conta, gerar novo código, recuperação de senha, tema escuro, internacionalização e testes automatizados. A loja de exemplo é só uma demonstração da integração de um e-commerce.
