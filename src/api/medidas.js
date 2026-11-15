@@ -21,3 +21,13 @@ export async function obterCodigo() {
   const { data } = await api.get('/me/codigo')
   return data
 }
+
+/**
+ * Consulta pública usada pelas lojas parceiras (sem token): GET /medidas/{codigo}.
+ * 200 com as medidas; 400 (formato inválido) ou 404 (código inexistente ou medidas
+ * excluídas). Devolve também o status para a loja de exemplo exibir a resposta.
+ */
+export async function consultarMedidasPorCodigo(codigo) {
+  const resposta = await api.get(`/medidas/${encodeURIComponent(codigo)}`, { publica: true })
+  return { status: resposta.status, dados: resposta.data }
+}

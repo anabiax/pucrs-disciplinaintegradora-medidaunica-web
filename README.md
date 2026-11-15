@@ -60,6 +60,7 @@ O `.env` real está no `.gitignore`; apenas o `.env.example` é versionado. Nenh
 | `/cadastro` | pública | Nome, e-mail, senha e confirmação; ao concluir, vai para `/login` com aviso | RF01, RF05 |
 | `/medidas` | **protegida** | Botão "Cadastrar minhas medidas" e formulário, medidas salvas, código com "Copiar código" e exclusão com modal. O botão "Sair" fica no cabeçalho | RF03, RF04, RF05, RF06, RF07, RF08, RF09 |
 | `/` | — | Redireciona para `/medidas` (logado) ou `/login` | — |
+| `/loja-exemplo` | pública | Loja fictícia (Tela 6): o cliente informa o código no widget MedidaÚnica, a página consulta a API pública e recomenda o tamanho do produto | US10 |
 | `*` | pública | Página "não encontrada" com link de volta | — |
 
 ## 5. Contrato da API consumido e tratamento de erros
@@ -75,6 +76,7 @@ Todas as rotas ficam sob `/api/v1`.
 | `POST /me/medidas` | sim | Salvar o formulário (201 traz `medidas` e `codigo`) |
 | `DELETE /me/medidas` | sim | Confirmação do modal de exclusão |
 | `GET /me/codigo` | sim | Exibir o código quando já existem medidas salvas |
+| `GET /medidas/{codigo}` | não | Loja de exemplo (`/loja-exemplo`): 200 com as medidas; 400 (formato inválido) e 404 (código inexistente ou medidas excluídas) mostram a mensagem da API |
 
 **Erros (ProblemDetails).** A função única `tratarErroApi` (`src/utils/erros.js`) converte o erro do Axios em `{ mensagem, errosPorCampo, status }`, usada por todas as telas:
 
@@ -89,10 +91,10 @@ src/
   api/          client.js (Axios + interceptors), auth.js, medidas.js
   auth/         AuthContext, AuthProvider, useAuth, ProtectedRoute, session.js, jwt.js
   components/   Alert, AuthLayout, Button, CodeCard, ComoMedir, Header, Input,
-                Logo, MeasureCard, MedidasForm, Modal (cada um com seu .css)
-  pages/        Login, Cadastro, Medidas, NotFound
+                Logo, MeasureCard, MedidasForm, Modal, WidgetTamanho (cada um com seu .css)
+  pages/        Login, Cadastro, Medidas, LojaExemplo, NotFound
   hooks/        useCopiarParaAreaDeTransferencia, useTituloPagina
-  utils/        validacao.js, numeros.js, data.js, erros.js, medidas.js
+  utils/        validacao.js, numeros.js, data.js, erros.js, medidas.js, tamanhos.js
   styles/       tokens.css (variáveis), global.css
   App.jsx       rotas
   main.jsx
@@ -116,7 +118,9 @@ Componentes visuais não chamam a API: as chamadas ficam em `api/` e são feitas
 
 **Sem proxy do Vite.** O back-end já libera CORS para `http://localhost:5173`; usar proxy esconderia problemas de configuração que apareceriam em produção. O front fala direto com `VITE_API_URL`.
 
-**Fonte.** Inter é carregada pelo Google Fonts (`index.html`); sem conexão, vale a fonte do sistema.
+**Fonte.** Inter é carregada pelo Google Fonts (`index.html`); sem conexão, vale a fonte do sistema. A loja de exemplo usa também Playfair Display (só no logotipo "LOJA EXEMPLO"), com Georgia como reserva.
+
+**Loja de exemplo (`/loja-exemplo`).** Simula a página de produto de uma loja parceira (Tela 6 do protótipo). É pública e não usa a sessão do consumidor: o widget chama `GET /api/v1/medidas/{codigo}` sem token, como faria uma loja real. O tamanho vem de uma tabela ilustrativa do "Vestido Midi Linho" (`src/utils/tamanhos.js`): compara busto, cintura e quadril com os limites de P, M, G e GG e vale o maior tamanho exigido por uma das três medidas. Medidas acima do GG não geram recomendação. O bloco escuro mostra a requisição e a resposta reais da API, inclusive os erros 400 e 404.
 
 **E-mail no cabeçalho.** Lido da claim `email` do JWT (com fallback para a claim de e-mail do .NET). Sem verificação de assinatura: o dado é apenas para exibição.
 
@@ -125,4 +129,4 @@ Componentes visuais não chamam a API: as chamadas ficam em `api/` e são feitas
 - `main`: base do projeto (apenas o commit inicial com `.gitignore`).
 - `feature/fase-1`: todo o desenvolvimento da Fase 1, com commits pequenos por etapa (projeto Vite → estilos → API e sessão → componentes → login/cadastro → rotas protegidas → tela de medidas → README). O merge na `main` fica a cargo do autor após a revisão.
 
-Fora do escopo desta fase: editar medidas, excluir conta, gerar novo código, recuperação de senha, tema escuro, internacionalização, simulação de loja e testes automatizados.
+Fora do escopo desta fase: editar medidas, excluir conta, gerar novo código, recuperação de senha, tema escuro, internacionalização e testes automatizados. A loja de exemplo é só uma demonstração da integração de um e-commerce.

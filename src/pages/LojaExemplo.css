@@ -1,0 +1,160 @@
+/* Visual da loja fictícia: neutro e independente do tema do MedidaÚnica. */
+.loja {
+  --loja-texto: #1a1a1a;
+  --loja-secundario: #333333;
+  --loja-borda: #e6e6ee;
+  min-height: 100vh;
+  background: var(--white);
+  color: var(--loja-secundario);
+}
+
+.loja__cabecalho {
+  border-bottom: 1px solid var(--loja-borda);
+}
+
+.loja__cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  max-width: 1280px;
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+.loja__logo {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--loja-texto);
+}
+
+.loja__nav {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.loja__carrinho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.loja__produto {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 64px 72px;
+}
+
+.loja__imagem {
+  display: grid;
+  place-items: center;
+  min-height: 640px;
+  border-radius: 20px;
+  background: #e9e4df;
+}
+
+.loja__info {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.loja__trilha {
+  font-size: 0.8125rem;
+  color: #6f6f7d;
+}
+
+.loja__titulo {
+  font-size: 2.25rem;
+  color: var(--loja-texto);
+}
+
+.loja__preco {
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--loja-texto);
+}
+
+.loja__tamanhos {
+  display: grid;
+  gap: 10px;
+}
+
+.loja__rotulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.loja__tamanhos-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.loja__tamanho {
+  min-width: 52px;
+  min-height: var(--touch);
+  padding: 0 14px;
+  border: 1px solid #d9d9e3;
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--loja-secundario);
+}
+
+.loja__tamanho:hover {
+  border-color: var(--indigo);
+}
+
+.loja__tamanho--ativo,
+.loja__tamanho--ativo:hover {
+  border-color: var(--indigo);
+  background: var(--indigo);
+  color: var(--white);
+}
+
+@media (max-width: 900px) {
+  .loja__cabecalho-conteudo {
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 12px 24px;
+  }
+
+  .loja__nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .loja__produto {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 32px 24px 56px;
+  }
+
+  .loja__imagem {
+    min-height: 360px;
+  }
+
+  .loja__imagem svg {
+    width: 110px;
+    height: auto;
+  }
+
+  .loja__titulo {
+    font-size: 1.75rem;
+  }
+}

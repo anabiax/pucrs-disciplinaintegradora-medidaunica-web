@@ -1,0 +1,140 @@
+.widget-medida {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--lavender-50);
+}
+
+.widget-medida .logo {
+  font-size: 1.1rem;
+}
+
+.widget-medida__texto {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.widget-medida__form {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.widget-medida__campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.widget-medida__input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.widget-medida__input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.widget-medida__input:focus {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px var(--lavender-100);
+}
+
+.widget-medida__input--erro,
+.widget-medida__input--erro:focus {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(214, 69, 93, 0.15);
+}
+
+.widget-medida__erro-campo {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--error-text);
+}
+
+.widget-resultado {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #b5e3d0;
+  border-radius: var(--radius);
+  background: #e9f7f1;
+}
+
+.widget-resultado__titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #146b49;
+}
+
+.widget-resultado__medidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.widget-resultado__medidas li {
+  padding: 4px 12px;
+  border: 1px solid #d3d8e8;
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.widget-api {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: #111538;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #c9ccf0;
+}
+
+.widget-api__linha {
+  overflow-wrap: anywhere;
+}
+
+.widget-api__metodo {
+  color: #ffc875;
+}
+
+.widget-api__status {
+  color: #5be49b;
+}
+
+.widget-api__status--erro {
+  color: #ff9db0;
+}
+
+@media (max-width: 480px) {
+  .widget-medida__form {
+    flex-direction: column;
+  }
+
+  .widget-medida__campo,
+  .widget-medida__form .btn {
+    width: 100%;
+  }
+}

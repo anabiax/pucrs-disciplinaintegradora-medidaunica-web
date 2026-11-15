@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { useAuth } from './auth/useAuth'
 import Cadastro from './pages/Cadastro'
+import LojaExemplo from './pages/LojaExemplo'
 import Login from './pages/Login'
 import Medidas from './pages/Medidas'
 import NotFound from './pages/NotFound'
@@ -26,6 +27,7 @@ export default function App() {
           </ProtectedRoute>
         }
       />
+      <Route path="/loja-exemplo" element={<LojaExemplo />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )
